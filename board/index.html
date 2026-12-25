@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="GoStore — гадаад платформуудтай API холболт байгуулах ажлын явцын самбар. Хэнд хүсэлт илгээсэн, юу хүлээж байгаа, дараа нь юу хийхээ нэг дэлгэцээс хянана.">
+<meta name="theme-color" content="#0d0c24">
+<title>API холболтын самбар · GoStore</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=PT+Sans+Narrow:wght@400;700&family=PT+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="board.css">
+</head>
+<body>
+
+<header class="masthead"><div class="mast-in">
+  <span class="logo">Go<b>Store</b></span>
+  <h1>API холболтын самбар</h1>
+  <span class="stamp" id="stamp"></span>
+</div></header>
+
+<section class="pulse">
+  <p id="pulse"></p>
+  <div class="bar" role="presentation">
+    <span class="b-live" id="bLive"></span>
+    <span class="b-move" id="bMove"></span>
+    <span class="b-wait" id="bWait"></span>
+  </div>
+  <div class="key">
+    <span><i style="background:var(--jade)"></i>Холбогдсон <b id="kLive">0</b></span>
+    <span><i style="background:var(--orange)"></i>Таны ээлж <b id="kMove">0</b></span>
+    <span><i style="background:var(--amber)"></i>Хариу хүлээж байна <b id="kWait">0</b></span>
+  </div>
+</section>
+
+<section class="board">
+  <div class="bhead" aria-hidden="true">
+    <span>Чиглэл</span><span>Платформ</span><span>Төлөв</span><span>Дараагийн алхам</span><span></span>
+  </div>
+  <div class="rows" id="rows"></div>
+</section>
+
+<section class="gate">
+  <h2>Хүсэлт илгээхээс өмнө</h2>
+  <p class="sub">Yahoo!, Naver, eBay гурав нь хүсэлт хянахдаа танай сайт руу орж шалгадаг. Эдгээр дутуу байвал ихэвчлэн шууд татгалзана.</p>
+  <ul class="checks" id="checks"></ul>
+</section>
+
+<div class="tools">
+  <button class="act" type="button" id="export">Хуулбар татах</button>
+  <label class="act" for="importFile" style="display:inline-block">Хуулбар сэргээх</label>
+  <input type="file" id="importFile" accept="application/json,.json" hidden>
+  <button class="act" type="button" id="reset">Анхны байдалд буцаах</button>
+  <p class="hint">Төлөв, тэмдэглэл нь зөвхөн энэ браузерт хадгалагдана. Өөр компьютер дээр үргэлжлүүлэх бол хуулбараа татаж аваарай.</p>
+</div>
+
+<footer>
+  <a href="../">GoStore</a> · <a href="../api/">API судалгаа</a> ·
+  <a href="../cargo/">Карго судалгаа</a> ·
+  <a href="../legal/privacy.html">Нууцлал</a> · <a href="../legal/terms.html">Нөхцөл</a>
+</footer>
+
+<script src="board.js"></script>
+</body></html>

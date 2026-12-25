@@ -1,0 +1,159 @@
+/* GoStore — API холболтын самбар */
+:root{
+  --void:#0d0c24; --panel:#14123a; --panel-2:#1b1850;
+  --rule:#2e2a6b; --rule-soft:#232052;
+  --cream:#ece6d8; --dim:#8b86b8; --dimmer:#5d5992;
+  --amber:#ffb02e; --orange:#ff5a1f; --jade:#6fd2a4; --slate:#5a6a8c;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--void); color:var(--cream);
+  font:16px/1.6 "PT Sans","Segoe UI",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.nar{font-family:"PT Sans Narrow","PT Sans",system-ui,sans-serif}
+
+/* ---- Толгой ---- */
+.masthead{border-bottom:1px solid var(--rule);background:linear-gradient(#17154180,#0d0c24)}
+.mast-in{max-width:1180px;margin:auto;padding:18px 22px;display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+.logo{font-weight:700;font-size:19px;letter-spacing:-.02em}
+.logo b{color:var(--orange)}
+.mast-in h1{font-size:15px;font-weight:400;color:var(--dim);margin:0;letter-spacing:.02em}
+.stamp{margin-left:auto;font-size:13px;color:var(--dimmer)}
+
+/* ---- Товч байдал ---- */
+.pulse{max-width:1180px;margin:auto;padding:30px 22px 6px}
+.pulse p{margin:0;font-family:"PT Sans Narrow","PT Sans",sans-serif;font-size:clamp(26px,3.9vw,40px);line-height:1.15;max-width:30ch;letter-spacing:.005em}
+.pulse p em{font-style:normal;color:var(--amber)}
+.pulse p i{font-style:normal;color:var(--jade)}
+.bar{display:flex;height:6px;margin-top:22px;background:var(--rule-soft);border-radius:3px;overflow:hidden}
+.bar span{display:block;height:100%}
+.bar .b-live{background:var(--jade)}
+.bar .b-move{background:var(--orange)}
+.bar .b-wait{background:var(--amber)}
+.key{display:flex;gap:18px;flex-wrap:wrap;margin-top:11px;font-size:13px;color:var(--dim)}
+.key b{font-weight:400;color:var(--cream)}
+.key i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:baseline}
+
+/* ---- Самбар ---- */
+.board{max-width:1180px;margin:34px auto 0;padding:0 22px}
+.bhead,.row{display:grid;grid-template-columns:62px 1fr 190px 1fr 38px;gap:14px;align-items:center}
+.bhead{
+  font-family:"PT Sans Narrow","PT Sans",sans-serif;
+  font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dimmer);
+  padding:0 14px 9px; border-bottom:1px solid var(--rule);
+}
+.rows{border-bottom:1px solid var(--rule)}
+.rowwrap{border-top:1px solid var(--rule-soft)}
+.rowwrap:first-child{border-top:0}
+.rowwrap.off{opacity:.42}
+.row{
+  width:100%;text-align:left;background:none;border:0;color:inherit;
+  padding:11px 14px;cursor:pointer;font:inherit;
+}
+.row:hover{background:#ffffff07}
+.row:focus-visible{outline:2px solid var(--amber);outline-offset:-2px}
+.route{font-family:"PT Sans Narrow","PT Sans",sans-serif;font-size:15px;letter-spacing:.1em;color:var(--dim)}
+.plat{font-family:"PT Sans Narrow","PT Sans",sans-serif;font-size:27px;line-height:1.1;letter-spacing:.01em}
+.plat small{display:block;font-size:12.5px;color:var(--dimmer);letter-spacing:0;margin-top:1px;font-family:"PT Sans",sans-serif}
+.next{font-size:14.5px;color:var(--dim)}
+.caret{justify-self:end;color:var(--dimmer);font-size:13px;transition:transform .18s}
+.rowwrap.open .caret{transform:rotate(90deg)}
+
+/* төлөвийн хавтан */
+.flap{
+  position:relative;display:block;width:100%;padding:11px 13px;background:#07061a;
+  border:1px solid var(--rule);text-align:center;
+  font-family:"PT Sans Narrow","PT Sans",sans-serif;font-size:17px;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;white-space:nowrap;
+  transform-origin:center top;backface-visibility:hidden;
+}
+.flap::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;
+  background:#0d0c24;opacity:.85;pointer-events:none}
+.flap.s0{color:var(--slate)}
+.flap.s1{color:var(--cream)}
+.flap.s2{color:#20090b;background:var(--orange);border-color:var(--orange)}
+.flap.s2::after{background:#b53a10;opacity:.5}
+.flap.s3{color:var(--amber)}
+.flap.s4{color:var(--amber)}
+.flap.s5{color:#04241a;background:var(--jade);border-color:var(--jade)}
+.flap.s5::after{background:#2f8c68;opacity:.5}
+.flap.sx{color:var(--dimmer);border-style:dashed}
+.flip{animation:flip .26s ease-out}
+@keyframes flip{0%{transform:rotateX(-88deg);opacity:.25}100%{transform:rotateX(0);opacity:1}}
+
+/* ---- Дэлгэрэнгүй ---- */
+.detail{display:none;padding:4px 14px 22px}
+.rowwrap.open .detail{display:block}
+.steps{display:flex;flex-wrap:wrap;gap:0;margin:0 0 18px;padding:0;list-style:none;
+  border:1px solid var(--rule);border-radius:2px;overflow:hidden}
+.steps li{flex:1 1 0;min-width:96px;padding:8px 10px;font-size:12.5px;color:var(--dimmer);
+  border-right:1px solid var(--rule-soft);background:#0a0920;
+  font-family:"PT Sans Narrow","PT Sans",sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.steps li:last-child{border-right:0}
+.steps li.done{color:var(--cream);background:var(--panel)}
+.steps li.here{color:var(--void);background:var(--amber);font-weight:700}
+.dgrid{display:grid;grid-template-columns:1fr 300px;gap:22px}
+.dgrid h3{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--dimmer);
+  margin:0 0 7px;font-family:"PT Sans Narrow","PT Sans",sans-serif;font-weight:400}
+.dgrid p{margin:0 0 14px;font-size:14.5px;color:#cdc7e0;max-width:62ch}
+.dgrid a{color:var(--amber)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.act{
+  display:inline-block;font:inherit;font-size:14px;padding:9px 14px;border-radius:2px;cursor:pointer;
+  border:1px solid var(--rule);background:var(--panel);color:var(--cream);
+}
+.act:hover{background:var(--panel-2);border-color:var(--dimmer)}
+.act:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.act.go{background:var(--orange);border-color:var(--orange);color:#1a0a02;font-weight:700}
+.act.go:hover{background:#ff6f3c}
+.act[disabled]{opacity:.35;cursor:not-allowed}
+textarea.note{
+  width:100%;min-height:76px;resize:vertical;background:#0a0920;color:var(--cream);
+  border:1px solid var(--rule);border-radius:2px;padding:10px 11px;font:inherit;font-size:14px;
+}
+textarea.note:focus-visible{outline:2px solid var(--amber);outline-offset:-1px}
+.log{margin:0;padding:0;list-style:none;font-size:13.5px;color:var(--dim);
+  border-top:1px solid var(--rule-soft);max-height:168px;overflow:auto}
+.log li{padding:7px 0;border-bottom:1px solid var(--rule-soft);display:flex;gap:11px}
+.log time{color:var(--dimmer);flex:none;font-variant-numeric:tabular-nums}
+.log .empty{color:var(--dimmer)}
+
+/* ---- Урьдчилсан нөхцөл ---- */
+.gate{max-width:1180px;margin:46px auto 0;padding:0 22px}
+.gate h2{font-size:19px;margin:0 0 4px;letter-spacing:-.02em}
+.gate .sub{color:var(--dim);font-size:14.5px;margin:0 0 16px;max-width:66ch}
+.checks{margin:0;padding:0;list-style:none;border-top:1px solid var(--rule)}
+.checks li{display:grid;grid-template-columns:104px 1fr;gap:16px;align-items:baseline;
+  padding:12px 2px;border-bottom:1px solid var(--rule-soft)}
+.checks .st{font-family:"PT Sans Narrow","PT Sans",sans-serif;font-size:13px;letter-spacing:.12em;
+  text-transform:uppercase;display:block}
+.checks .ok .st{color:var(--jade)}
+.checks .no .st{color:var(--orange)}
+.checks .dr .st{color:var(--amber)}
+.checks b{font-weight:400;font-size:16px;display:block}
+.checks small{color:var(--dimmer);font-size:13.5px;display:block;margin-top:2px}
+
+/* ---- Хөл ---- */
+.tools{max-width:1180px;margin:40px auto 0;padding:18px 22px 0;border-top:1px solid var(--rule);
+  display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tools .hint{color:var(--dimmer);font-size:13px;margin-left:auto;max-width:46ch;text-align:right}
+footer{max-width:1180px;margin:auto;padding:26px 22px 48px;color:var(--dimmer);font-size:13px}
+footer a{color:var(--dim)}
+
+@media(max-width:900px){
+  .dgrid{grid-template-columns:1fr}
+  .bhead{display:none}
+  .row{grid-template-columns:1fr auto;gap:8px 12px;padding:14px}
+  .route{grid-column:1;font-size:13px}
+  .caret{grid-column:2;grid-row:1}
+  .plat{grid-column:1/-1}
+  .row>.flapwrap{grid-column:1/-1}
+  .next{grid-column:1/-1}
+  .tools .hint{margin-left:0;text-align:left}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
